@@ -13,8 +13,8 @@ env/
 # Environment variables
 .env
 
-# Vector database
-data/oracle_vector_db/
+# Vector database (uncomment to exclude from repo)
+# data/oracle_vector_db/
 
 # IDE
 .vscode/
@@ -28,7 +28,7 @@ data/oracle_vector_db/
 Thumbs.db
 
 # Streamlit
-.streamlit/
+.streamlit/secrets.toml
 
 # Logs
 *.log

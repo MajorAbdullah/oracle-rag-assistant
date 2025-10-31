@@ -9,8 +9,13 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
-# API Keys - Load from environment variables
-GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY', '')
+# API Keys - Load from Streamlit secrets (for cloud) or environment variables (for local)
+try:
+    import streamlit as st
+    GOOGLE_API_KEY = st.secrets.get("GOOGLE_API_KEY", os.getenv('GOOGLE_API_KEY', ''))
+except (ImportError, FileNotFoundError):
+    # Running locally without Streamlit or secrets file
+    GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY', '')
 
 # Verify API key is set
 if not GOOGLE_API_KEY:
