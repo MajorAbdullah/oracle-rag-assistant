@@ -1,34 +1,45 @@
 # Oracle RAG Assistant
 
+[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev)
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6F00?style=for-the-badge&logo=databricks&logoColor=white)](https://www.trychroma.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
 A Retrieval-Augmented Generation (RAG) system for learning Oracle Cloud Infrastructure (OCI) Generative AI concepts. Features include a web UI with image OCR support for extracting and analyzing Multiple Choice Questions (MCQs) from images.
 
-![Python](https://img.shields.io/badge/python-3.9+-blue.svg)
-![Streamlit](https://img.shields.io/badge/streamlit-1.28+-red.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+---
 
-## 🎯 Features
+## Table of Contents
 
-- **📝 Text-based Q&A**: Ask questions about Oracle GenAI concepts
-- **🖼️ Image OCR**: Upload MCQ screenshots and extract text automatically
-- **📷 Camera Support**: Take photos directly from your device
-- **🤖 AI-Powered**: Uses Google Gemini for vision and text generation
-- **📚 RAG System**: Retrieves relevant information from 430+ Oracle course documents
-- **🔍 Source Citations**: Shows which documents were used for each answer
-- **💬 Interactive UI**: Clean Streamlit interface for easy interaction
+- [Features](#features)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+- [Project Structure](#project-structure)
+- [Configuration](#configuration)
+- [How It Works](#how-it-works)
+- [Course Coverage](#course-coverage)
+- [Deployment](#deployment)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
 
-## 📋 Table of Contents
+---
 
-- [Features](#-features)
-- [Installation](#-installation)
-- [Quick Start](#-quick-start)
-- [Usage](#-usage)
-- [Project Structure](#-project-structure)
-- [Configuration](#-configuration)
-- [How It Works](#-how-it-works)
-- [Contributing](#-contributing)
-- [License](#-license)
+## Features
 
-## 🚀 Installation
+- **Text-based Q&A**: Ask questions about Oracle GenAI concepts
+- **Image OCR**: Upload MCQ screenshots and extract text automatically
+- **Camera Support**: Take photos directly from your device
+- **AI-Powered**: Uses Google Gemini 2.5 Flash for vision and text generation
+- **RAG System**: Retrieves relevant information from 430+ Oracle course documents
+- **Source Citations**: Shows which documents were used for each answer
+- **Interactive UI**: Clean Streamlit interface for easy interaction
+
+---
+
+## Installation
 
 ### Prerequisites
 
@@ -39,8 +50,8 @@ A Retrieval-Augmented Generation (RAG) system for learning Oracle Cloud Infrastr
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/YOUR_USERNAME/oracle-rag-assistant.git
-cd oracle-rag-assistant
+git clone https://github.com/MajorAbdullah/Image-rag-assistant.git
+cd Image-rag-assistant
 ```
 
 2. **Create a virtual environment:**
@@ -83,7 +94,9 @@ This will:
 - Create a vector database
 - Store it in `data/oracle_vector_db/`
 
-## 🎯 Quick Start
+---
+
+## Quick Start
 
 ### Start the Web UI
 
@@ -106,12 +119,14 @@ The app will open in your browser at `http://localhost:8501`
 - "Explain the difference between fine-tuning and RAG"
 - "What are embedding models in OCI GenAI?"
 
-## 📖 Usage
+---
+
+## Usage
 
 ### Text Questions
 
-```python
-# Simply type your question in the text area
+```
+Simply type your question in the text area:
 "What is Retrieval-Augmented Generation?"
 ```
 
@@ -127,33 +142,48 @@ D. It increases hallucinations
 
 ### Image Upload
 
-1. Click "📸 Upload MCQ Image"
+1. Click "Upload MCQ Image"
 2. Select an image containing an MCQ
 3. The AI will extract the text automatically
 4. Review and edit if needed
-5. Click "🚀 Get Answer"
+5. Click "Get Answer"
 
-## 📁 Project Structure
+---
+
+## Project Structure
 
 ```
-oracle-rag-assistant/
-├── oracle_learning_ui.py      # Streamlit web interface
-├── setup_oracle_kb.py          # Knowledge base setup script
-├── config.py                   # Configuration settings
-├── requirements.txt            # Python dependencies
-├── .env                        # Environment variables (create this)
+Image-rag-assistant/
+├── oracle_learning_ui.py      # Streamlit web interface (main app)
+├── setup_oracle_kb.py         # Knowledge base setup script
+├── config.py                  # Configuration settings
+├── requirements.txt           # Python dependencies
+├── verify_setup.py            # Setup verification utility
+├── start.sh                   # Quick start shell script
+├── .env.example               # Environment variable template
+├── .env                       # Environment variables (create this)
 ├── modules/
-│   └── oracle_learning_rag.py  # RAG engine implementation
+│   ├── __init__.py
+│   └── oracle_learning_rag.py # RAG engine implementation
 ├── utils/
-│   └── embeddings.py           # Embedding generation utilities
+│   └── embeddings.py          # Embedding generation utilities
 ├── data/
-│   ├── oracle_transcripts/     # Course transcript files
-│   └── oracle_vector_db/       # Vector database (auto-generated)
-└── docs/
-    └── USER_GUIDE.md           # Detailed user guide
+│   ├── oracle_transcripts/    # Course transcript files (.txt)
+│   └── oracle_vector_db/      # Vector database (auto-generated)
+├── docs/
+│   └── USER_GUIDE.md          # Detailed user guide
+├── .streamlit/                # Streamlit configuration
+├── DEPLOYMENT.md              # Deployment instructions
+├── CONTRIBUTING.md            # Contribution guidelines
+├── QUICK_DEPLOY.md            # Quick deployment guide
+├── PROJECT_SUMMARY.md         # Project overview
+├── LICENSE
+└── README.md
 ```
 
-## ⚙️ Configuration
+---
+
+## Configuration
 
 Edit `config.py` to customize:
 
@@ -161,6 +191,7 @@ Edit `config.py` to customize:
 # Model settings
 GEMINI_MODEL = "gemini-2.5-flash"
 GEMINI_VISION_MODEL = "gemini-2.5-flash"
+EMBEDDING_MODEL = "models/embedding-001"
 
 # RAG settings
 COLLECTION_NAME = "oracle_genai_learning"
@@ -169,35 +200,39 @@ CHUNK_OVERLAP = 200
 DEFAULT_N_RESULTS = 5
 ```
 
-## 🔧 How It Works
+---
+
+## How It Works
 
 ### Architecture
 
 ```
 User Input (Text/Image)
-    ↓
-[If Image] → Gemini Vision API → Extract MCQ Text
-    ↓
+    |
+[If Image] --> Gemini Vision API --> Extract MCQ Text
+    |
 Query Processing
-    ↓
+    |
 Embedding Generation (Gemini)
-    ↓
+    |
 Vector Search (ChromaDB)
-    ↓
+    |
 Context Retrieval (Top K documents)
-    ↓
+    |
 Answer Generation (Gemini LLM)
-    ↓
+    |
 Response + Source Citations
 ```
 
-### Technologies Used
+### Technology Stack
 
-- **Streamlit**: Web UI framework
-- **Google Gemini**: Vision and text generation
-- **ChromaDB**: Vector database for RAG
-- **Pillow (PIL)**: Image processing
-- **Rich**: Beautiful console output
+| Technology | Purpose |
+|---|---|
+| **Streamlit** | Web UI framework |
+| **Google Gemini** | Vision and text generation (2.5 Flash) |
+| **ChromaDB** | Vector database for RAG |
+| **Pillow (PIL)** | Image processing |
+| **Rich** | Beautiful console output |
 
 ### RAG Pipeline
 
@@ -208,7 +243,9 @@ Response + Source Citations
 5. **Context Retrieval**: Top 5 most relevant chunks are retrieved
 6. **Answer Generation**: Gemini generates answers based on retrieved context
 
-## 🎓 Course Coverage
+---
+
+## Course Coverage
 
 The knowledge base includes Oracle GenAI course materials covering:
 
@@ -222,7 +259,28 @@ The knowledge base includes Oracle GenAI course materials covering:
 - LangChain application development
 - And more...
 
-## 🐛 Troubleshooting
+---
+
+## Deployment
+
+Multiple deployment options are available:
+
+- **Local**: Run directly with `streamlit run oracle_learning_ui.py`
+- **Streamlit Cloud**: Deploy using Streamlit's cloud hosting
+- **Custom Server**: Deploy on any server with Python support
+
+For detailed deployment instructions, see:
+- [DEPLOYMENT.md](DEPLOYMENT.md) - Full deployment guide
+- [QUICK_DEPLOY.md](QUICK_DEPLOY.md) - Quick deployment steps
+
+You can also use the provided start script:
+```bash
+./start.sh
+```
+
+---
+
+## Troubleshooting
 
 ### "GOOGLE_API_KEY not found"
 - Ensure you've set the API key in `.env` file or as environment variable
@@ -234,14 +292,21 @@ The knowledge base includes Oracle GenAI course materials covering:
 
 ### Image extraction fails
 - Ensure image is clear and readable
-- Try re-extracting with the 🔄 button
+- Try re-extracting with the refresh button
 - Check that your API key has vision API access
 
 ### API quota exceeded
 - You've hit the free tier limit
 - Wait for quota reset or upgrade your API plan
 
-## 🤝 Contributing
+### Verify your setup
+```bash
+python verify_setup.py
+```
+
+---
+
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
@@ -251,20 +316,22 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📝 License
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed contribution guidelines.
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+## License
 
-## 🙏 Acknowledgments
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
 
 - Oracle Cloud Infrastructure for the GenAI course materials
 - Google for the Gemini API
 - The open-source community for the amazing tools
 
-## 📧 Contact
+## Contact
 
-For questions or support, please open an issue on GitHub.
+For questions or support, please open an issue on [GitHub](https://github.com/MajorAbdullah/Image-rag-assistant/issues).
 
 ---
 
-**Built with ❤️ for Oracle GenAI learners**
+**Built by [Major Abdullah](https://github.com/MajorAbdullah) for Oracle GenAI learners**
